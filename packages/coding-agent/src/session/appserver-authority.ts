@@ -120,7 +120,12 @@ export function createAppserverRuntime(options: AppserverAuthorityOptions = {}):
 		records.clear();
 		for (const record of discovered) {
 			const archivedAt = archived.get(record.sessionId);
-			records.set(record.sessionId, archivedAt ? { ...record, archivedAt } : record);
+			// session.list is an inventory: return metadata only. FileSessionDiscovery
+			// caches fully-loaded records after discovery.load (attach), and returning
+			// those with entries makes session.list balloon past the bridge frame limit
+			// once several sessions are open. Transcripts are fetched via discovery.load/page.
+			const lean = record.entriesLoaded === false ? record : { ...record, entries: [], entriesLoaded: false as const };
+			records.set(record.sessionId, archivedAt ? { ...lean, archivedAt } : lean);
 		}
 		return [...records.values()];
 	};
@@ -385,7 +390,11 @@ export function createAppserverAuthority(): SessionAuthority {
 
 export const appserverLockCheck: LockCheckHook = session => {
 	const inspection = inspectSessionLock(session.path);
-	if (inspection.status !== "missing") throw new Error(`session lock is ${inspection.status}`);
+	// Permit takeover of a stale lock (dead/expired owner): acquireSessionLock performs
+	// an atomic stale-steal on spawn. Only a live/suspect/malformed owner blocks — matching
+	// the appserver promotion gate, which also allows "missing" or "stale".
+	if (inspection.status !== "missing" && inspection.status !== "stale")
+		throw new Error(`session lock is ${inspection.status}`);
 };
 
 export type AppserverSessionLockStatus = "missing" | "live" | "suspect" | "stale" | "malformed";
