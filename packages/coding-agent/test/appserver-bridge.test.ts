@@ -188,7 +188,7 @@ describe("thin OMP authority bridge", () => {
 			entries: [{ id: "e1", role: "assistant", text: "x".repeat(OMP_AUTHORITY_BRIDGE_MAX_LINE_BYTES) }],
 		};
 		let calls = 0;
-		const base = runtime();
+		const base = runtime() as unknown as { sessionAuthority: Record<string, unknown> } & Record<string, unknown>;
 		const customRuntime = {
 			...base,
 			sessionAuthority: {
