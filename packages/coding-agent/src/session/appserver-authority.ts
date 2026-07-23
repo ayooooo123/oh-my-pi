@@ -124,7 +124,8 @@ export function createAppserverRuntime(options: AppserverAuthorityOptions = {}):
 			// caches fully-loaded records after discovery.load (attach), and returning
 			// those with entries makes session.list balloon past the bridge frame limit
 			// once several sessions are open. Transcripts are fetched via discovery.load/page.
-			const lean = record.entriesLoaded === false ? record : { ...record, entries: [], entriesLoaded: false as const };
+			const lean =
+				record.entriesLoaded === false ? record : { ...record, entries: [], entriesLoaded: false as const };
 			records.set(record.sessionId, archivedAt ? { ...lean, archivedAt } : lean);
 		}
 		return [...records.values()];

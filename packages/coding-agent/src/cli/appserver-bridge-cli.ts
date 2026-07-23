@@ -298,7 +298,10 @@ export async function runOmpAuthorityBridge(options: OmpAuthorityBridgeRunnerOpt
 		} catch (error) {
 			return Promise.reject(error instanceof Error ? error : new Error(String(error)));
 		}
-		writeTail = writeTail.then(() => output(line), () => output(line));
+		writeTail = writeTail.then(
+			() => output(line),
+			() => output(line),
+		);
 		return writeTail;
 	};
 	const writeFailure = (id: string, error: unknown): Promise<void> =>
@@ -383,7 +386,7 @@ export async function runOmpAuthorityBridge(options: OmpAuthorityBridgeRunnerOpt
 				controllers.delete(frame.id);
 				requests.delete(request);
 			});
-			requests.add(request);
+		requests.add(request);
 	}
 	for (const controller of controllers.values()) controller.abort();
 	await Promise.allSettled(requests);

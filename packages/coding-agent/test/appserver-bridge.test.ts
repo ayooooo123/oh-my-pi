@@ -247,5 +247,4 @@ describe("thin OMP authority bridge", () => {
 		expect(ok).toMatchObject({ type: "response", id: "ok-2", ok: true });
 		expect(calls).toBe(2);
 	});
-
 });
