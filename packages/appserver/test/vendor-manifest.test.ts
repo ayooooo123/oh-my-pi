@@ -19,9 +19,9 @@ describe("vendored T4 host artifacts", () => {
 		const manifest = (await Bun.file(resolve(vendor, "manifest.json")).json()) as VendorManifest;
 		expect(manifest.schemaVersion).toBe(1);
 		expect(manifest.source).toEqual({
-			repository: "https://github.com/LycaonLLC/t4-code.git",
-			commit: "2712b18c9ca843925733a5126143b2647d7b1108",
-			tree: "59ce8d481b53d253db189a0dd6fbc46bfda0fdc3",
+			repository: "https://github.com/ayooooo123/t4-code.git",
+			commit: "1b792d824e19427fd9f60a91fd8ef0c774547f1d",
+			tree: "c40ed6a0b67f046f79f39206f5914e1400fcc8d2",
 		});
 		for (const artifact of manifest.packages) {
 			expect(artifact.file).toMatch(/^t4-code-host-(?:service|wire)-0\.1\.30(?:-[0-9a-f]{7})?\.tgz$/u);
